@@ -1,0 +1,435 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap');
+
+  :root {
+    --water: #2196F3;
+    --cloud: #78909C;
+    --river: #1565C0;
+    --ocean: #0D47A1;
+    --lake: #00838F;
+    --groundwater: #795548;
+    --soil: #8D6E63;
+    --glacier: #80DEEA;
+    --plant: #388E3C;
+    --animal: #F57C00;
+    --clouds: #546E7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: transparent;
+    color: var(--color-text-primary);
+    padding: 1rem 0.5rem 2rem;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: #1565C0;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .location-display {
+    background: linear-gradient(135deg, #E3F2FD 0%, #E0F7FA 100%);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid #90CAF9;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .location-icon {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    transition: transform 0.3s ease;
+  }
+
+  .location-icon.rolling {
+    animation: spin 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(-15deg) scale(0.9); }
+    to { transform: rotate(15deg) scale(1.1); }
+  }
+
+  .location-info {
+    flex: 1;
+  }
+
+  .location-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #78909C;
+    margin-bottom: 2px;
+  }
+
+  .location-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .location-desc {
+    font-size: 13px;
+    color: #546E7A;
+    line-height: 1.4;
+  }
+
+  .roll-btn {
+    background: #1565C0;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 12px rgba(21,101,192,0.35);
+  }
+
+  .roll-btn:hover { background: #0D47A1; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(21,101,192,0.4); }
+  .roll-btn:active { transform: translateY(1px); box-shadow: 0 2px 8px rgba(21,101,192,0.3); }
+  .roll-btn:disabled { background: #90A4AE; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .journey-section {
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .journey-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .journey-step {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .step-arrow {
+    color: #90A4AE;
+    font-size: 12px;
+  }
+
+  .step-num {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0.6;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card {
+    background: var(--color-background-secondary);
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-bottom: 2px;
+  }
+
+  .stat-value {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    font-weight: 400;
+    color: #1565C0;
+  }
+
+  .reset-btn {
+    background: transparent;
+    color: #90A4AE;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.15s;
+  }
+
+  .reset-btn:hover { color: var(--color-text-primary); border-color: var(--color-border-secondary); }
+
+  .start-chooser {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .start-btn {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 12px;
+    padding: 10px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .start-btn:hover {
+    border-color: #90CAF9;
+    background: #E3F2FD;
+    transform: translateY(-1px);
+  }
+
+  .start-btn .sb-icon { font-size: 22px; display: block; margin-bottom: 2px; }
+  .start-btn .sb-name { font-size: 11px; font-weight: 700; color: var(--color-text-secondary); }
+
+  .choose-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .message-box {
+    background: #FFF8E1;
+    border: 1.5px solid #FFD54F;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #5D4037;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+</style>
+
+<h1>The Incredible Journey</h1>
+<p class="subtitle">Water Cycle Dice Roller — Project WET</p>
+
+<div id="app"></div>
+
+<script>
+const DICE = {
+  Soil:        { sides: ["Soil","River","Ground Water","Clouds","Clouds","Plants"], color: "#6D4C41", bg: "#EFEBE9", emoji: "🪨" },
+  River:       { sides: ["River","Lake","Ground Water","Ocean","Animal","Clouds"], color: "#1565C0", bg: "#E3F2FD", emoji: "🌊" },
+  Plant:       { sides: ["Plant","Plant","Clouds","Clouds","Clouds","Clouds"], color: "#2E7D32", bg: "#E8F5E9", emoji: "🌿" },
+  Ocean:       { sides: ["Ocean","Ocean","Ocean","Ocean","Clouds","Clouds"], color: "#0D47A1", bg: "#E3F2FD", emoji: "🌊" },
+  Lake:        { sides: ["Lake","Lake","Ground Water","Animal","River","Clouds"], color: "#006064", bg: "#E0F7FA", emoji: "💧" },
+  "Ground Water": { sides: ["Ground Water","Ground Water","Ground Water","Lake","Lake","River"], color: "#4E342E", bg: "#EFEBE9", emoji: "⛏️" },
+  Glacier:     { sides: ["Glacier","Glacier","Glacier","Ground Water","River","Lake"], color: "#00838F", bg: "#E0F7FA", emoji: "🧊" },
+  Clouds:      { sides: ["Clouds","Glacier","Lake","Ocean","Ocean","Soil"], color: "#455A64", bg: "#ECEFF1", emoji: "☁️" },
+  Animal:      { sides: ["Animal","Soil","Soil","Clouds","Clouds","Clouds"], color: "#E65100", bg: "#FFF3E0", emoji: "🦌" },
+};
+
+const LOCATION_INFO = {
+  "Soil":         { desc: "You're in the soil! You might flow to a river, sink deeper, or evaporate upward.", emoji: "🪨" },
+  "River":        { desc: "You're rushing downstream in a river! You could reach a lake, ocean, or rise as vapor.", emoji: "🌊" },
+  "Plant":        { desc: "You've been absorbed by a plant! You might be released back into the air through transpiration.", emoji: "🌿" },
+  "Ocean":        { desc: "You're in the vast ocean! Most of you stays here, but some water evaporates into clouds.", emoji: "🌊" },
+  "Lake":         { desc: "You're resting in a still lake. You might sink underground, flow into a river, or evaporate.", emoji: "💧" },
+  "Ground Water": { desc: "You've seeped deep underground. You could be stored for thousands of years or flow to a lake.", emoji: "⛏️" },
+  "Glacier":      { desc: "You're frozen in a glacier! You might stay frozen for ages, or slowly melt into a stream.", emoji: "🧊" },
+  "Clouds":       { desc: "You're floating as water vapor in a cloud! You could fall as rain or snow almost anywhere.", emoji: "☁️" },
+  "Animal":       { desc: "An animal drank you! You might be released through breath, sweat, or returned to the soil.", emoji: "🦌" },
+  "Plants":       { desc: "You've been absorbed by a plant! You might be released back into the air through transpiration.", emoji: "🌿" },
+};
+
+const STARTS = ["Soil","River","Ocean","Lake","Ground Water","Glacier","Clouds","Animal","Plant"];
+
+let state = { phase: "choose", location: null, journey: [], rolling: false, rolls: 0 };
+
+function normalize(loc) {
+  if (loc === "Plants") return "Plant";
+  return loc;
+}
+
+function getDie(loc) {
+  const n = normalize(loc);
+  return DICE[n] || DICE[loc];
+}
+
+function rollDie(location) {
+  const die = getDie(location);
+  if (!die) return location;
+  return die.sides[Math.floor(Math.random() * 6)];
+}
+
+function getInfo(loc) {
+  const n = normalize(loc);
+  return LOCATION_INFO[n] || LOCATION_INFO[loc] || { desc: "You're on your water journey!", emoji: "💧" };
+}
+
+function getPillStyle(loc) {
+  const n = normalize(loc);
+  const die = DICE[n] || DICE[loc];
+  if (!die) return { bg: "#E3F2FD", color: "#1565C0" };
+  return { bg: die.bg, color: die.color };
+}
+
+function render() {
+  const app = document.getElementById('app');
+
+  if (state.phase === "choose") {
+    app.innerHTML = `
+      <p class="choose-label">Where does your water drop start?</p>
+      <div class="start-chooser">
+        ${STARTS.map(s => {
+          const die = getDie(s);
+          return `<button class="start-btn" onclick="startAt('${s}')">
+            <span class="sb-icon">${die ? die.emoji : "💧"}</span>
+            <span class="sb-name">${s}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const info = getInfo(state.location);
+  const pill = getPillStyle(state.location);
+
+  const journeyHTML = state.journey.map((step, i) => {
+    const p = getPillStyle(step);
+    const inf = getInfo(step);
+    const isLast = i === state.journey.length - 1;
+    return `<div class="journey-step">
+      <div class="step-pill" style="background:${p.bg};color:${p.color};">
+        <span>${inf.emoji}</span>
+        <span>${step}</span>
+      </div>
+      ${!isLast ? '<span class="step-arrow">→</span>' : ''}
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="location-display">
+      <div class="location-icon ${state.rolling ? 'rolling' : ''}" id="loc-icon">${info.emoji}</div>
+      <div class="location-info">
+        <div class="location-label">Current location</div>
+        <div class="location-name" style="color:${pill.color}">${state.location}</div>
+        <div class="location-desc">${info.desc}</div>
+      </div>
+    </div>
+
+    <button class="roll-btn" onclick="doRoll()" ${state.rolling ? 'disabled' : ''}>
+      🎲 Roll the Dice!
+    </button>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Rolls taken</div>
+        <div class="stat-value">${state.rolls}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stops visited</div>
+        <div class="stat-value">${state.journey.length}</div>
+      </div>
+    </div>
+
+    ${state.journey.length > 1 ? `
+    <div class="journey-section">
+      <div class="section-title">Your journey so far</div>
+      <div class="journey-track">${journeyHTML}</div>
+    </div>` : ''}
+
+    <button class="reset-btn" onclick="resetGame()">↺ Start a new journey</button>
+  `;
+}
+
+function startAt(loc) {
+  state.phase = "play";
+  state.location = loc;
+  state.journey = [loc];
+  state.rolls = 0;
+  render();
+}
+
+function doRoll() {
+  if (state.rolling) return;
+  state.rolling = true;
+  render();
+
+  let ticks = 0;
+  const maxTicks = 8;
+  const interval = setInterval(() => {
+    const die = getDie(state.location);
+    if (die) {
+      const randSide = die.sides[Math.floor(Math.random() * 6)];
+      const tempIcon = document.getElementById('loc-icon');
+      if (tempIcon) tempIcon.textContent = getInfo(randSide).emoji;
+    }
+    ticks++;
+    if (ticks >= maxTicks) {
+      clearInterval(interval);
+      const result = rollDie(state.location);
+      state.location = result;
+      state.journey.push(result);
+      state.rolls++;
+      state.rolling = false;
+      render();
+    }
+  }, 80);
+}
+
+function resetGame() {
+  state = { phase: "choose", location: null, journey: [], rolling: false, rolls: 0 };
+  render();
+}
+
+render();
+</script>
